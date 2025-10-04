@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<form method="post" enctype="multipart/form-data" id="uploadForm">
+    {% csrf_token %}
+    
+    <!-- Render all form fields including hidden ones -->
+    {{ form.as_p }}
+    
+    <div class="file-upload">
+        <label class="file-upload-label" for="id_file">
+            <span>Select or drag your CV here</span>
+        </label>
+        <!-- Keep this hidden, Django will render its own file input -->
+    </div>
+
+    <div style="text-align: center; margin-top: 20px;">
+        <button type="submit" class="nav-button" id="submitBtn">Submit</button>
+    </div>
+</form>
+
+<style>
+.file-upload {
+    border: 2px dashed #4CAF50;
+    padding: 30px;
+    text-align: center;
+    border-radius: 10px;
+    background-color: #f1f1f1;
+    cursor: pointer;
+}
+.file-upload-label span {
+    font-weight: 500;
+    color: #333;
+}
+/* Hide Django's default file input */
+#id_file {
+    display: none;
+}
+</style>
+{% endblock %}

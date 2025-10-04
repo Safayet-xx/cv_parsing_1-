@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4">CV Analysis Result</h2>
+
+    <div class="card p-4 mb-4 shadow-sm">
+        <h4>📌 Prediction</h4>
+        <p><strong>Predicted Category:</strong> {{ cv_document.predicted_category }}</p>
+        <p><strong>Confidence Score:</strong> {{ cv_document.confidence_score|floatformat:2 }}%</p>
+    </div>
+
+    <div class="card p-4 mb-4 shadow-sm">
+        <h4>🧠 Top Features</h4>
+        {% if cv_document.top_features %}
+            <ul>
+                {% for key, value in cv_document.top_features.items %}
+                    <li>{{ key }} — {{ value|floatformat:4 }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No feature importance data available.</p>
+        {% endif %}
+    </div>
+
+    <div class="card p-4 mb-4 shadow-sm">
+        <h4>📊 Processing Details</h4>
+        {% if cv_document.processing_details %}
+            <ul>
+                <li><strong>Original Text Length:</strong> {{ cv_document.processing_details.original_length }}</li>
+                <li><strong>Cleaned Text Length:</strong> {{ cv_document.processing_details.cleaned_length }}</li>
+                <li><strong>Word Count:</strong> {{ cv_document.processing_details.word_count }}</li>
+                <li><strong>Processing Time:</strong> {{ cv_document.processing_details.processing_time }}</li>
+            </ul>
+        {% else %}
+            <p>No processing details available.</p>
+        {% endif %}
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="{% url 'upload_cv' %}" class="btn btn-success me-2">Upload Another CV</a>
+        <a href="{% url 'categories' %}" class="btn btn-outline-secondary">View Categories</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.card {
+    border-radius: 10px;
+    border: 1px solid #eee;
+}
+h2 {
+    font-weight: 600;
+}
+</style>
+{% endblock %}

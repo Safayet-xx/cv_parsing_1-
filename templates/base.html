@@ -1,0 +1,57 @@
+
+
+
+
+<!DOCTYPE html>
+
+
+<html>
+<head>
+    <title>CV Analysis Tool</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% load static %}
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; padding: 20px; background-color: #f5f7fa; color: #333;
+        }
+        .container { 
+            max-width: 900px; margin: 0 auto; padding: 25px; background-color: white;
+            border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h1 { 
+            color: #2c3e50; text-align: center; margin-bottom: 30px; font-size: 2.2em;
+        }
+        .navigation {
+            text-align: center; margin: 30px 0;
+        }
+        .nav-button {
+            background-color: #4CAF50; color: white; padding: 12px 24px;
+            border: none; border-radius: 6px; cursor: pointer;
+            font-size: 16px; font-weight: 500; transition: background-color 0.3s;
+            text-decoration: none; display: inline-block; margin: 0 10px;
+        }
+        .nav-button:hover { background-color: #45a049; }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <div class="container">
+        <h1>CV Analysis Tool</h1>
+        <div class="navigation">
+            <a href="{% url 'upload_cv' %}" class="nav-button">Upload CV</a>
+            <a href="{% url 'categories' %}" class="nav-button">View Categories</a>
+        </div>
+
+        {% block content %}{% endblock %}
+
+        <div class="navigation">
+            <a href="{% url 'upload_cv' %}" class="nav-button">Upload Another CV</a>
+        </div>
+    </div>
+
+    <script src="{% static 'js/upload.js' %}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
